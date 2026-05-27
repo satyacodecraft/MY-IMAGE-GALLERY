@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Responsive Image Gallery</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="A simple responsive image gallery with lightbox and categories" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Responsive Image Gallery</h1>
+    <p>Click any image to open it in the lightbox. Use ← → or Esc keys. Use filters to see category images.</p>
+  </header>
+
+  <nav class="filters" id="filters">
+    <button data-cat="all" class="active">All</button>
+    <button data-cat="mountain">Mountain</button>
+    <button data-cat="forest">Forest</button>
+    <button data-cat="dog">Dog</button>
+    <button data-cat="water">Water</button>
+    <button data-cat="city">City</button>
+    <button data-cat="desert">Desert</button>
+    <button data-cat="sea">Sea</button>
+    <button data-cat="bridge">Bridge</button>
+    <button data-cat="field">Field</button>
+  </nav>
+
+  <main class="gallery-wrapper">
+    <div class="gallery" id="gallery">
+      <!-- Thumbnails grouped by data-category; many mountain images added -->
+      <figure class="card" data-index="0" data-category="mountain">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800&q=80&auto=format&fit=crop" alt="Mountain 1">
+        <figcaption>Mountain A</figcaption>
+      </figure>
+
+      <figure class="card" data-index="1" data-category="mountain">
+        <img src="https://images.unsplash.com/photo-1501785888041-2b7b1a7b4a5a?w=800&q=80&auto=format&fit=crop" alt="Mountain 2">
+        <figcaption>Mountain B</figcaption>
+      </figure>
+
+      <figure class="card" data-index="2" data-category="mountain">
+        <img src="https://images.unsplash.com/photo-1501785888041-8b0e1e9ae6d8?w=800&q=80&auto=format&fit=crop" alt="Mountain 3">
+        <figcaption>Mountain C</figcaption>
+      </figure>
+
+      <figure class="card" data-index="3" data-category="forest">
+        <img src="https://picsum.photos/id/1016/800/600" alt="Forest">
+        <figcaption>Forest</figcaption>
+      </figure>
+
+      <figure class="card" data-index="4" data-category="dog">
+        <img src="https://picsum.photos/id/1025/800/600" alt="Dog">
+        <figcaption>Dog</figcaption>
+      </figure>
+
+      <figure class="card" data-index="5" data-category="water">
+        <img src="https://picsum.photos/id/1035/800/600" alt="Water">
+        <figcaption>Water</figcaption>
+      </figure>
+
+      <figure class="card" data-index="6" data-category="city">
+        <img src="https://picsum.photos/id/1043/800/600" alt="City">
+        <figcaption>City</figcaption>
+      </figure>
+
+      <figure class="card" data-index="7" data-category="desert">
+        <img src="https://picsum.photos/id/1050/800/600" alt="Desert">
+        <figcaption>Desert</figcaption>
+      </figure>
+
+      <figure class="card" data-index="8" data-category="sea">
+        <img src="https://picsum.photos/id/1069/800/600" alt="Sea">
+        <figcaption>Sea</figcaption>
+      </figure>
+
+      <figure class="card" data-index="9" data-category="bridge">
+        <img src="https://picsum.photos/id/1074/800/600" alt="Bridge">
+        <figcaption>Bridge</figcaption>
+      </figure>
+
+      <figure class="card" data-index="10" data-category="field">
+        <img src="https://picsum.photos/id/1084/800/600" alt="Field">
+        <figcaption>Field</figcaption>
+      </figure>
+
+      <!-- Extra images for some categories -->
+      <figure class="card" data-index="11" data-category="forest">
+        <img src="https://picsum.photos/id/1031/800/600" alt="Forest 2">
+        <figcaption>Forest B</figcaption>
+      </figure>
+
+      <figure class="card" data-index="12" data-category="city">
+        <img src="https://picsum.photos/id/1011/800/600" alt="City 2">
+        <figcaption>City B</figcaption>
+      </figure>
+    </div>
+  </main>
+
+  <!-- Category collection modal (opens when clicking a filter) -->
+  <div id="categoryModal" class="category-modal" aria-hidden="true">
+    <div class="category-inner">
+      <header class="cat-header">
+        <h2 id="catTitle">Collection</h2>
+        <button id="catClose" aria-label="Close collection">✕</button>
+      </header>
+      <div id="catGrid" class="cat-grid"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox / Modal -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+    <button class="lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <div class="lb-content">
+      <img id="lbImage" src="" alt="Expanded image">
+      <p id="lbCaption" class="lb-caption"></p>
+    </div>
+    <button class="lb-next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
